@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<title>照片檔案管理</title>
+<meta charset="utf-8">
+<style>
+    .img-box {
+        display: inline-block;
+        margin: 10px;
+        text-align: center;
+    }
+    .btn-group {
+        margin-top: 5px;
+    }
+</style>
+<script>
+var photoList = ["img/1.jpg", "img/2.jpg", "img/3.jpg"];
+
+window.onload = function() {
+    createPhotoElement(photoList[0], 0);
+}
+
+function createPhotoElement(srcUrl, index) {
+    var gallery = document.getElementById("gallery");
+    
+    var box = document.createElement("div");
+    box.className = "img-box";
+    
+    var img = document.createElement("img");
+    img.src = srcUrl;
+    img.width = 300;
+    img.height = 200;
+    img.setAttribute("data-index", index);
+    
+    var btnGroup = document.createElement("div");
+    btnGroup.className = "btn-group";
+    
+    var repBtn = document.createElement("input");
+    repBtn.type = "button";
+    repBtn.value = "取代";
+    repBtn.onclick = function() { autoSwitchImg(img); };
+    
+    var delBtn = document.createElement("input");
+    delBtn.type = "button";
+    delBtn.value = "刪除";
+    // 關鍵修正：點擊時精準抓取該按鈕所屬的 img-box 區塊並移除
+    delBtn.onclick = function() { 
+        this.closest(".img-box").remove(); 
+    };
+    
+    btnGroup.appendChild(repBtn);
+    btnGroup.appendChild(delBtn);
+    box.appendChild(img);
+    box.appendChild(btnGroup);
+    gallery.appendChild(box);
+}
+
+function autoSwitchImg(imgElement) {
+    var currentIndex = parseInt(imgElement.getAttribute("data-index"));
+    var nextIndex = (currentIndex + 1) % photoList.length;
+    
+    imgElement.src = photoList[nextIndex];
+    imgElement.setAttribute("data-index", nextIndex);
+}
+
+function addImg() {
+    createPhotoElement(photoList[0], 0);
+}
+</script>
+</head>
+<body>
+
+<div>
+    <input type="button" value="新增照片" onclick="addImg()">
+</div>
+
+<div id="gallery" style="margin-top: 20px;">
+</div>
+
+</body>
+</html>
